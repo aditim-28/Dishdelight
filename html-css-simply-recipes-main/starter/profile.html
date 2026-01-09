@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile - DishDelight</title>
+    <link rel="stylesheet" href="./css/normalize.css" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/dishdelight-pro.css" />
+    <style>
+        .profile-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 2rem;
+        }
+        .profile-header {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .profile-header h2 {
+            color: #102a42;
+            margin-bottom: 1rem;
+        }
+        .profile-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .info-item {
+            padding: 1rem;
+            background: #f1f5f8;
+            border-radius: 4px;
+        }
+        .info-item label {
+            font-weight: 600;
+            color: #102a42;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .section {
+            margin-bottom: 3rem;
+        }
+        .section h3 {
+            color: #102a42;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e00;
+        }
+        .recipes-grid {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+        .recipe-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .recipe-card:hover {
+            transform: translateY(-5px);
+        }
+        .recipe-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .recipe-content {
+            padding: 1.5rem;
+        }
+        .recipe-title {
+            color: #102a42;
+            margin-bottom: 0.5rem;
+        }
+        .recipe-meta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #617d98;
+        }
+        .btn-logout {
+            background: #617d98;
+            color: #fff;
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn-logout:hover {
+            background: #102a42;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #617d98;
+        }
+        .btn-small {
+            padding: 0.3rem 0.7rem;
+            font-size: 0.8rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-small:hover {
+            opacity: 0.85;
+        }
+        .btn-remove {
+            background: #e74c3c;
+            color: #fff;
+        }
+        .btn-view {
+            background: #27ae60;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-center">
+            <div class="nav-header">
+                <a href="index.html" class="nav-logo">
+                    <h2 style="color: #e00; margin: 0;">DishDelight</h2>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">home</a>
+                <a href="recipes.html" class="nav-link">recipes</a>
+                <a href="about.html" class="nav-link">about</a>
+                <a href="contact.html" class="nav-link">contact</a>
+                <div class="nav-link contact-link" id="authNav">
+                    <a href="profile.html" class="btn">profile</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page">
+        <div class="profile-container">
+            <div class="profile-header">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2>My Profile</h2>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+                <div class="profile-info" id="profileInfo">
+                    <div class="info-item">
+                        <label>Name:</label>
+                        <span id="userName">Loading...</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Email:</label>
+                        <span id="userEmail">Loading...</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Saved Recipes:</label>
+                        <span id="savedCount">0</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Member Since:</label>
+                        <span id="memberSince">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 style="display:flex; align-items:center; justify-content:space-between;">
+                    <span>Saved Recipes (<span id="savedTotal">0</span>)</span>
+                    <span id="savedActions" style="font-size:0.9rem; color:#617d98;"></span>
+                </h3>
+                <div class="recipes-grid" id="savedRecipes">
+                    <div class="empty-state">Loading...</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 style="display:flex; align-items:center; justify-content:space-between;">
+                    <span>Recently Viewed</span>
+                    <button class="btn" onclick="clearRecentViews()" style="padding:0.4rem 0.8rem; font-size:0.9rem; background:#617d98;">Clear recent views</button>
+                </h3>
+                <div class="recipes-grid" id="viewedRecipes">
+                    <div class="empty-state">Loading...</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="page-footer">
+        <div class="footer-wrapper">
+            <div class="footer-left">
+                <p>&copy; <span id="date"></span> DishDelight. All rights reserved.</p>
+            </div>
+            <div class="footer-center">
+                <span>📧 support@dishdelight.com</span>
+            </div>
+            <div class="footer-right">
+                <a href="#">Privacy</a>
+                <span>•</span>
+                <a href="#">Terms</a>
+                <span>•</span>
+                <a href="about.html">About</a>
+                <span>•</span>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        async function loadProfile() {
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            try {
+                const apiBase = window.location.hostname === 'localhost' ? '/dishdelight/php' : '/php';
+                const response = await fetch(`${apiBase}/get_user_profile.php?user_id=${user.id}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    // Update profile info
+                    document.getElementById('userName').textContent = data.user.name;
+                    document.getElementById('userEmail').textContent = data.user.email;
+                    document.getElementById('savedCount').textContent = data.stats.total_saved;
+                    document.getElementById('savedTotal').textContent = data.stats.total_saved;
+                    document.getElementById('memberSince').textContent = new Date(data.user.created_at).toLocaleDateString();
+
+                    // Display saved recipes
+                    const savedContainer = document.getElementById('savedRecipes');
+                    if (data.saved_recipes.length === 0) {
+                        savedContainer.innerHTML = '<div class="empty-state">No saved recipes yet. Start exploring!</div>';
+                    } else {
+                        savedContainer.innerHTML = data.saved_recipes.map(recipe => `
+                            <div class="recipe-card">
+                                <img src="${recipe.image}" alt="${recipe.title}" class="recipe-img" />
+                                <div class="recipe-content">
+                                    <h4 class="recipe-title">${recipe.title}</h4>
+                                    <p>${recipe.description.substring(0, 80)}...</p>
+                                    <div class="recipe-meta">
+                                        <span>⏱️ ${recipe.total_time} min</span>
+                                        <span>🔥 ${recipe.calories} cal</span>
+                                    </div>
+                                    <div style="display:flex; gap:0.5rem; margin-top:1rem; flex-wrap:wrap;">
+                                        <a href="single-recipe.html?id=${recipe.id}" class="btn-small btn-view">View Recipe</a>
+                                        <button class="btn-small btn-remove" onclick="unsaveRecipe(${recipe.id}, this)">✕ Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+
+                    // Display viewed recipes
+                    const viewedContainer = document.getElementById('viewedRecipes');
+                    if (data.viewed_recipes.length === 0) {
+                        viewedContainer.innerHTML = '<div class="empty-state">No viewing history yet.</div>';
+                    } else {
+                        viewedContainer.innerHTML = data.viewed_recipes.map(recipe => `
+                            <div class="recipe-card">
+                                <img src="${recipe.image}" alt="${recipe.title}" class="recipe-img" />
+                                <div class="recipe-content">
+                                    <h4 class="recipe-title">${recipe.title}</h4>
+                                    <p>${recipe.description.substring(0, 80)}...</p>
+                                    <div class="recipe-meta">
+                                        <span>⏱️ ${recipe.total_time} min</span>
+                                        <span>🔥 ${recipe.calories} cal</span>
+                                    </div>
+                                    <a href="single-recipe.html?id=${recipe.id}" class="btn" style="margin-top: 1rem; display: inline-block;">View Again</a>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+
+        async function unsaveRecipe(recipeId, btn) {
+            try {
+                const apiBase = window.location.hostname === 'localhost' ? '/dishdelight/php' : '/php';
+                const user = JSON.parse(localStorage.getItem('user') || 'null');
+                const response = await fetch(`${apiBase}/unsave_recipe.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ recipe_id: recipeId, user_id: user?.id })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    // Remove card from UI
+                    const card = btn.closest('.recipe-card');
+                    if (card) card.remove();
+                    // Update saved counts
+                    const savedCountEl = document.getElementById('savedCount');
+                    const savedTotalEl = document.getElementById('savedTotal');
+                    const newCount = Math.max(0, (parseInt(savedCountEl.textContent, 10) || 0) - 1);
+                    savedCountEl.textContent = newCount;
+                    savedTotalEl.textContent = newCount;
+                    // If grid empty, show empty state
+                    const container = document.getElementById('savedRecipes');
+                    if (container && container.children.length === 0) {
+                        container.innerHTML = '<div class="empty-state">No saved recipes yet. Start exploring!</div>';
+                    }
+                } else {
+                    alert(data.message || 'Failed to remove recipe');
+                }
+            } catch (err) {
+                alert('Failed to remove recipe');
+            }
+        }
+
+        async function clearRecentViews() {
+            if (!confirm('Clear all recently viewed recipes?')) return;
+            try {
+                const apiBase = window.location.hostname === 'localhost' ? '/dishdelight/php' : '/php';
+                const user = JSON.parse(localStorage.getItem('user') || 'null');
+                const response = await fetch(`${apiBase}/clear_recent_views.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_id: user?.id })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    const viewedContainer = document.getElementById('viewedRecipes');
+                    viewedContainer.innerHTML = '<div class="empty-state">No viewing history yet.</div>';
+                } else {
+                    alert(data.message || 'Failed to clear recent views');
+                }
+            } catch (err) {
+                alert('Failed to clear recent views');
+            }
+        }
+
+        loadProfile();
+    </script>
+</body>
+</html>

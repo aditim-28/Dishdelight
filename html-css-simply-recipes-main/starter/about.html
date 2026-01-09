@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - DishDelight</title>
+    <link rel="stylesheet" href="./css/normalize.css" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/dishdelight-pro.css" />
+    <style>
+        .about-hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)),
+                        url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1920&q=80') center/cover;
+            padding: 8rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .about-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .about-hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Story Section with Image */
+        .story-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin: 5rem 0;
+        }
+
+        .story-text h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .story-text p {
+            color: #64748b;
+            font-size: 1.15rem;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+            padding: 4rem 2rem;
+            margin: 5rem 0;
+            border-radius: 16px;
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Features with Icons */
+        .features-section {
+            margin: 5rem 0;
+        }
+
+        .features-section h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .feature-card h3 {
+            color: #2c3e50;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            font-size: 1.05rem;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        /* Values Section with Images */
+        .values-section {
+            margin: 5rem 0;
+            background: #f8fafc;
+            padding: 5rem 2rem;
+            border-radius: 16px;
+        }
+
+        .values-section h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .value-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .value-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .value-content {
+            padding: 2rem;
+        }
+
+        .value-content h3 {
+            color: #ff6b6b;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .value-content p {
+            font-size: 1.05rem;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        /* Team Section */
+        .team-section {
+            margin: 5rem 0;
+        }
+
+        .team-section h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .team-section .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 1.15rem;
+            margin-bottom: 3rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .team-member h3 {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .team-member .role {
+            color: #ff6b6b;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .team-member p {
+            color: #64748b;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+            padding: 5rem 2rem;
+            margin: 5rem 0;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: white;
+            color: #ff6b6b;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.15rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .story-section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-center">
+            <div class="nav-header">
+                <a href="index.html" class="nav-logo">
+                    <h2>DishDelight</h2>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="recipes.html" class="nav-link">Recipes</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <div class="nav-link contact-link" id="authNav">
+                    <a href="login.html" class="btn">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="about-hero">
+        <h1>Bringing Flavors Together</h1>
+        <p>Where culinary passion meets technology to create the ultimate recipe discovery platform</p>
+    </section>
+
+    <div class="about-content">
+        <!-- Story Section -->
+        <section class="story-section">
+            <div class="story-text">
+                <h2>Our Story</h2>
+                <p>DishDelight was founded on a simple belief: great food brings people together. What started as a small collection of family recipes has grown into a vibrant platform serving food enthusiasts worldwide.</p>
+                <p>We combine authentic recipes from diverse cultures with modern technology, making it easy for anyone to discover, save, and cook delicious meals. Every recipe is carefully curated to ensure quality and authenticity.</p>
+                <p>Today, we're proud to serve thousands of home cooks, helping them explore new cuisines and perfect their cooking skills.</p>
+            </div>
+            <div class="story-image">
+                <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80" alt="Cooking together">
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>32+</h3>
+                    <p>Curated Recipes</p>
+                </div>
+                <div class="stat-item">
+                    <h3>8+</h3>
+                    <p>Global Cuisines</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Free Forever</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Access Anytime</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2>What Makes Us Special</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Global Cuisines</h3>
+                    <p>From Indian curries to Italian pasta, Japanese teriyaki to Mexican tacos - explore authentic flavors from around the world.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Smart Filtering</h3>
+                    <p>Find exactly what you need with advanced filters by cuisine, dietary preferences, cooking time, and difficulty level.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">❤️</div>
+                    <h3>Personal Collections</h3>
+                    <p>Save your favorite recipes and build your own digital cookbook. Access your collection anytime, anywhere.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Track History</h3>
+                    <p>Never lose track of recipes you've tried. View your cooking history and revisit your favorites easily.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🥗</div>
+                    <h3>Dietary Options</h3>
+                    <p>Vegetarian, vegan, gluten-free? We've got you covered with clear dietary tags on every recipe.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Cook from any device - our responsive design works perfectly on phones, tablets, and desktops.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="values-section">
+            <h2>Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <img src="https://images.unsplash.com/photo-1495195134817-aeb325a55b65?w=600&q=80" alt="Diverse cuisines" class="value-image">
+                    <div class="value-content">
+                        <h3>Diversity & Inclusion</h3>
+                        <p>We celebrate food from every culture and tradition. Every cuisine has a story, and we're here to share them all.</p>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <img src="https://images.unsplash.com/photo-1556910096-6f5e72db6803?w=600&q=80" alt="Quality ingredients" class="value-image">
+                    <div class="value-content">
+                        <h3>Quality First</h3>
+                        <p>Every recipe is tested and verified. We ensure clear instructions and accurate ingredient measurements.</p>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&q=80" alt="Community" class="value-image">
+                    <div class="value-content">
+                        <h3>Community Driven</h3>
+                        <p>Built by food lovers, for food lovers. We listen to our community and continuously improve.</p>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=600&q=80" alt="Simplicity" class="value-image">
+                    <div class="value-content">
+                        <h3>Simple & Accessible</h3>
+                        <p>Cooking should be fun, not complicated. We make it easy for everyone to create amazing meals.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team-section">
+            <h2>Meet Our Team</h2>
+            <p class="subtitle">Passionate food enthusiasts dedicated to bringing you the best recipes</p>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&q=80" alt="Team member" class="team-photo">
+                    <h3>Sarah Johnson</h3>
+                    <p class="role">Head Chef & Founder</p>
+                    <p>Culinary expert with 15 years of experience in international cuisines</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&q=80" alt="Team member" class="team-photo">
+                    <h3>Michael Chen</h3>
+                    <p class="role">Recipe Developer</p>
+                    <p>Specializing in Asian and fusion cuisines with a modern twist</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80" alt="Team member" class="team-photo">
+                    <h3>Emily Rodriguez</h3>
+                    <p class="role">Nutrition Expert</p>
+                    <p>Ensuring every recipe meets high nutritional standards</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt="Team member" class="team-photo">
+                    <h3>David Kim</h3>
+                    <p class="role">Community Manager</p>
+                    <p>Connecting with our community and gathering feedback</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>Start Your Culinary Journey</h2>
+            <p>Join thousands of home cooks discovering new recipes every day. Create your free account and start cooking!</p>
+            <a href="register.html" class="cta-btn">Get Started Free</a>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        <div class="footer-wrapper">
+            <div class="footer-left">
+                <p>&copy; <span id="date"></span> DishDelight. All rights reserved.</p>
+            </div>
+            <div class="footer-center">
+                <span>📧 support@dishdelight.com</span>
+            </div>
+            <div class="footer-right">
+                <a href="#">Privacy</a>
+                <span>•</span>
+                <a href="#">Terms</a>
+                <span>•</span>
+                <a href="about.html">About</a>
+                <span>•</span>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/dishdelight.js?v=20251228c"></script>
+</body>
+</html>

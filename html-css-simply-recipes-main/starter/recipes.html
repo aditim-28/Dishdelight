@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipes - DishDelight</title>
+    <link rel="shortcut icon" href="./assets/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="./css/normalize.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/dishdelight-pro.css" />
+    <style>
+      .filter-section {
+        background: #fff;
+        padding: 2rem;
+        margin: 2rem 0;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      }
+      .filter-form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+      .filter-group {
+        display: flex;
+        flex-direction: column;
+      }
+      .filter-group label {
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #102a42;
+      }
+      .filter-group select,
+      .filter-group input {
+        padding: 0.5rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+      .btn-filter {
+        background: #e00;
+        color: white;
+        padding: 0.75rem 2rem;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .btn-filter:hover {
+        background: #c00;
+      }
+      .recipe {
+        margin-bottom: 2rem;
+      }
+      .search-history-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border: 1px solid #ddd;
+        border-top: none;
+        border-radius: 0 0 4px 4px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        max-height: 200px;
+        overflow-y: auto;
+        z-index: 1000;
+        display: none;
+      }
+      .search-history-item {
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-bottom: 1px solid #f1f1f1;
+        transition: background 0.2s;
+      }
+      .search-history-item:hover {
+        background: #f8f9fa;
+      }
+      .search-history-item:last-child {
+        border-bottom: none;
+      }
+      .search-history-item i {
+        color: #64748b;
+        font-size: 0.9rem;
+      }
+      .search-history-clear {
+        padding: 0.5rem 1rem;
+        text-align: center;
+        color: #e00;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        border-top: 1px solid #ddd;
+      }
+      .search-history-clear:hover {
+        background: #fff5f5;
+      }
+      .search-wrapper {
+        position: relative;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-center">
+        <div class="nav-header">
+          <a href="index.html" class="nav-logo">
+            <h2>DishDelight</h2>
+          </a>
+        </div>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="recipes.html" class="nav-link">Recipes</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <div class="nav-link contact-link" id="authNav">
+            <a href="login.html" class="btn">Login</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="page">
+      <h1 style="text-align: center; color: #2c3e50; margin-bottom: 1rem; font-size: 2.5rem; font-weight: 700;">All Recipes</h1>
+      <p style="text-align: center; color: #64748b; margin-bottom: 3rem; font-size: 1.1rem;">Browse our collection of delicious recipes from around the world</p>
+        
+        <div class="filter-section">
+          <form id="filterForm" class="filter-form">
+            <div class="filter-group">
+              <label for="search">Search</label>
+              <div class="search-wrapper">
+                <input type="text" id="search" placeholder="Search recipes..." autocomplete="off" />
+                <div id="searchHistory" class="search-history-dropdown"></div>
+              </div>
+            </div>
+            <div class="filter-group">
+              <label for="cuisine">Cuisine</label>
+              <select id="cuisine">
+                <option value="">All Cuisines</option>
+                <option value="italian">Italian</option>
+                <option value="chinese">Chinese</option>
+                <option value="mexican">Mexican</option>
+                <option value="thai">Thai</option>
+                <option value="japanese">Japanese</option>
+                <option value="indian">Indian</option>
+                <option value="mediterranean">Mediterranean</option>
+                <option value="korean">Korean</option>
+                <option value="french">French</option>
+                <option value="american">American</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="dietary">Dietary</label>
+              <select id="dietary">
+                <option value="">All</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan">Vegan</option>
+                <option value="gluten-free">Gluten-Free</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="time">Max Time (min)</label>
+              <select id="time">
+                <option value="">Any</option>
+                <option value="30">Under 30 min</option>
+                <option value="60">Under 1 hour</option>
+                <option value="120">Under 2 hours</option>
+              </select>
+            </div>
+            <div class="filter-group" style="display: flex; align-items: flex-end;">
+              <button type="submit" class="btn-filter">Search Recipes</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="recipes-container" id="recipes-container">
+          <p style="text-align: center;">Loading recipes...</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <div class="footer-wrapper">
+        <div class="footer-left">
+          <p>&copy; <span id="date"></span> DishDelight. All rights reserved.</p>
+        </div>
+        <div class="footer-center">
+          <span>📧 support@dishdelight.com</span>
+        </div>
+        <div class="footer-right">
+          <a href="#">Privacy</a>
+          <span>•</span>
+          <a href="#">Terms</a>
+          <span>•</span>
+          <a href="about.html">About</a>
+          <span>•</span>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/dishdelight.js?v=20251230a"></script>
+    <script>
+      // Search history management
+      const MAX_HISTORY_ITEMS = 5;
+      
+      function getSearchHistory() {
+        const history = localStorage.getItem('searchHistory');
+        return history ? JSON.parse(history) : [];
+      }
+      
+      function saveSearchTerm(term) {
+        if (!term || term.trim().length === 0) return;
+        
+        let history = getSearchHistory();
+        const trimmedTerm = term.trim();
+        
+        // Remove if already exists
+        history = history.filter(item => item.toLowerCase() !== trimmedTerm.toLowerCase());
+        
+        // Add to beginning
+        history.unshift(trimmedTerm);
+        
+        // Keep only MAX_HISTORY_ITEMS
+        history = history.slice(0, MAX_HISTORY_ITEMS);
+        
+        localStorage.setItem('searchHistory', JSON.stringify(history));
+      }
+      
+      function clearSearchHistory() {
+        localStorage.removeItem('searchHistory');
+        document.getElementById('searchHistory').style.display = 'none';
+      }
+      
+      function showSearchHistory() {
+        const history = getSearchHistory();
+        const dropdown = document.getElementById('searchHistory');
+        
+        if (history.length === 0) {
+          dropdown.style.display = 'none';
+          return;
+        }
+        
+        dropdown.innerHTML = history.map(term => `
+          <div class="search-history-item" data-term="${term}">
+            <i class="fas fa-history"></i>
+            <span>${term}</span>
+          </div>
+        `).join('') + `
+          <div class="search-history-clear">Clear History</div>
+        `;
+        
+        dropdown.style.display = 'block';
+        
+        // Add click handlers
+        dropdown.querySelectorAll('.search-history-item').forEach(item => {
+          item.addEventListener('click', () => {
+            const term = item.getAttribute('data-term');
+            document.getElementById('search').value = term;
+            dropdown.style.display = 'none';
+            document.getElementById('filterForm').dispatchEvent(new Event('submit'));
+          });
+        });
+        
+        dropdown.querySelector('.search-history-clear').addEventListener('click', () => {
+          clearSearchHistory();
+        });
+      }
+      
+      // Setup search input listeners
+      const searchInput = document.getElementById('search');
+      const searchDropdown = document.getElementById('searchHistory');
+      
+      searchInput.addEventListener('focus', showSearchHistory);
+      
+      searchInput.addEventListener('blur', () => {
+        // Delay to allow click on dropdown items
+        setTimeout(() => {
+          searchDropdown.style.display = 'none';
+        }, 200);
+      });
+      
+      // Save search term on form submit
+      document.getElementById('filterForm').addEventListener('submit', (e) => {
+        const searchTerm = searchInput.value.trim();
+        if (searchTerm) {
+          saveSearchTerm(searchTerm);
+        }
+      });
+      
+      // Close dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-wrapper')) {
+          searchDropdown.style.display = 'none';
+        }
+      });
+    </script>
+  </body>
+</html>

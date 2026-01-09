@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipe Details - DishDelight</title>
+    <link rel="shortcut icon" href="./assets/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="./css/normalize.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/dishdelight-pro.css" />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .recipe-loading {
+            text-align: center;
+            padding: 5rem 2rem;
+            font-size: 1.2rem;
+            color: #64748b;
+        }
+
+        .recipe-container {
+            max-width: 1400px;
+            margin: 1.5rem auto;
+            padding: 0 1.5rem 2rem 1.5rem;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: white;
+            color: #e00;
+            border: 2px solid #e00;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .back-button:hover {
+            background: #e00;
+            color: white;
+        }
+
+        .recipe-header {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 1024px) {
+            .recipe-header {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .recipe-image-section {
+            position: relative;
+        }
+
+        .recipe-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .dietary-badge {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: #10b981;
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+
+        .recipe-info-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .recipe-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #102a42;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .recipe-description {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .recipe-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+            .recipe-meta-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .meta-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #dee2e6;
+            transition: all 0.3s ease;
+        }
+
+        .meta-card:hover {
+            transform: translateY(-2px);
+            border-color: #e00;
+            box-shadow: 0 8px 20px rgba(238, 0, 0, 0.15);
+        }
+
+        .meta-card-icon {
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .meta-card-label {
+            font-size: 0.65rem;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .meta-card-value {
+            font-size: 0.9rem;
+            color: #102a42;
+            font-weight: 700;
+        }
+
+        .recipe-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .recipe-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .recipe-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .recipe-section h2 {
+            color: #e00;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid #e00;
+            padding-bottom: 0.5rem;
+        }
+
+        .ingredients-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .ingredients-list li {
+            padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+            margin-bottom: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 3px solid #10b981;
+            position: relative;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .ingredients-list li:hover {
+            background: #e8f5e9;
+            transform: translateX(3px);
+        }
+
+        .ingredients-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0.7rem;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1rem;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .instructions-list {
+            list-style: none;
+            padding: 0;
+            counter-reset: step-counter;
+        }
+
+        .instructions-list li {
+            counter-increment: step-counter;
+            padding: 0.9rem 1rem 0.9rem 3.5rem;
+            margin-bottom: 0.75rem;
+            background: #fff;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            position: relative;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .instructions-list li:hover {
+            border-color: #e00;
+            box-shadow: 0 5px 15px rgba(238, 0, 0, 0.1);
+            transform: translateX(3px);
+        }
+
+        .instructions-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0.75rem;
+            top: 0.7rem;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #e00 0%, #ff4757 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(238, 0, 0, 0.3);
+        }
+
+        .recipe-tags {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .recipe-tag {
+            background: linear-gradient(135deg, #e00 0%, #ff4757 100%);
+            color: white;
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .recipe-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(238, 0, 0, 0.3);
+        }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-center">
+        <div class="nav-header">
+          <a href="index.html" class="nav-logo">
+            <h2>DishDelight</h2>
+          </a>
+        </div>
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="recipes.html" class="nav-link">Recipes</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <div class="nav-link contact-link" id="authNav">
+            <a href="login.html" class="btn">Login</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div id="recipeContainer">
+      <div class="recipe-loading">
+        <div class="loading"></div>
+        <p style="margin-top: 1rem;">Loading recipe details...</p>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <div class="footer-wrapper">
+        <div class="footer-left">
+          <p>&copy; <span id="date"></span> DishDelight. All rights reserved.</p>
+        </div>
+        <div class="footer-center">
+          <span>📧 support@dishdelight.com</span>
+        </div>
+        <div class="footer-right">
+          <a href="#">Privacy</a>
+          <span>•</span>
+          <a href="#">Terms</a>
+          <span>•</span>
+          <a href="about.html">About</a>
+          <span>•</span>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/dishdelight.js?v=20251230a"></script>
+    <script>
+      async function loadRecipe() {
+        const params = new URLSearchParams(window.location.search);
+        const recipeId = params.get('id');
+        
+        if (!recipeId) {
+          document.getElementById('recipeContainer').innerHTML = `
+            <div style="text-align: center; padding: 5rem 2rem;">
+              <h2 style="color: #e74c3c;">Recipe not found</h2>
+              <p style="color: #64748b; margin: 1rem 0;">The recipe you're looking for doesn't exist.</p>
+              <a href="recipes.html" class="btn">Browse All Recipes</a>
+            </div>
+          `;
+          return;
+        }
+
+        try {
+          const API_BASE = window.location.hostname === 'localhost' ? '/dishdelight/php' : '/php';
+          const response = await fetch(`${API_BASE}/get_recipe.php?id=${recipeId}`);
+          const data = await response.json();
+          
+          if (!data.success || !data.recipe) {
+            throw new Error('Recipe not found');
+          }
+
+          const recipe = data.recipe;
+          
+          // Parse JSON fields
+          const ingredients = JSON.parse(recipe.ingredients || '[]');
+          const instructions = JSON.parse(recipe.instructions || '[]');
+          const tags = recipe.tags ? recipe.tags.split(',') : [];
+          
+          // Build HTML
+          document.getElementById('recipeContainer').innerHTML = `
+            <div class="recipe-container">
+              <a href="recipes.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to Recipes
+              </a>
+
+              <div class="recipe-header">
+                <div class="recipe-image-section">
+                  <img src="${recipe.image}" alt="${recipe.title}" class="recipe-image" />
+                  ${recipe.dietary_tags ? `<span class="dietary-badge">🌱 ${recipe.dietary_tags}</span>` : ''}
+                </div>
+
+                <div class="recipe-info-section">
+                  <div>
+                    <h1 class="recipe-title">${recipe.title}</h1>
+                    <p class="recipe-description">${recipe.description}</p>
+                  </div>
+
+                  <div class="recipe-meta-grid">
+                    <div class="meta-card">
+                      <div class="meta-card-icon">⏱️</div>
+                      <div class="meta-card-label">Prep</div>
+                      <div class="meta-card-value">${recipe.prep_time}m</div>
+                    </div>
+                    <div class="meta-card">
+                      <div class="meta-card-icon">🔥</div>
+                      <div class="meta-card-label">Cook</div>
+                      <div class="meta-card-value">${recipe.cook_time}m</div>
+                    </div>
+                    <div class="meta-card">
+                      <div class="meta-card-icon">⏰</div>
+                      <div class="meta-card-label">Total</div>
+                      <div class="meta-card-value">${recipe.total_time}m</div>
+                    </div>
+                    <div class="meta-card">
+                      <div class="meta-card-icon">🍽️</div>
+                      <div class="meta-card-label">Servings</div>
+                      <div class="meta-card-value">${recipe.servings}</div>
+                    </div>
+                    <div class="meta-card">
+                      <div class="meta-card-icon">📊</div>
+                      <div class="meta-card-label">Level</div>
+                      <div class="meta-card-value">${recipe.difficulty}</div>
+                    </div>
+                    <div class="meta-card">
+                      <div class="meta-card-icon">🌶️</div>
+                      <div class="meta-card-label">Spice</div>
+                      <div class="meta-card-value">${recipe.spice_level}</div>
+                    </div>
+                    <div class="meta-card">
+                      <div class="meta-card-icon">🔥</div>
+                      <div class="meta-card-label">Calories</div>
+                      <div class="meta-card-value">${recipe.calories}</div>
+                    </div>
+                    <div class="meta-card">
+                      <div class="meta-card-icon">🌍</div>
+                      <div class="meta-card-label">Cuisine</div>
+                      <div class="meta-card-value">${recipe.cuisine}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="recipe-body">
+                <div class="recipe-section">
+                  <h2><i class="fas fa-shopping-basket"></i> Ingredients</h2>
+                  <ul class="ingredients-list">
+                    ${ingredients.map(ing => `<li>${ing}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div class="recipe-section">
+                  <h2><i class="fas fa-list-ol"></i> Instructions</h2>
+                  <ol class="instructions-list">
+                    ${instructions.map(inst => `<li>${inst}</li>`).join('')}
+                  </ol>
+                </div>
+              </div>
+
+              ${tags.length > 0 ? `
+                <div class="recipe-tags">
+                  ${tags.map(tag => `<span class="recipe-tag">#${tag.trim()}</span>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+
+          // Update page title
+          document.title = `${recipe.title} - DishDelight`;
+
+          // Record view
+          const user = JSON.parse(localStorage.getItem('user') || 'null');
+          if (user) {
+            fetch(`${API_BASE}/record_view.php`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ user_id: user.id, recipe_id: recipeId })
+            }).catch(e => console.log('View not recorded'));
+          }
+
+        } catch (error) {
+          console.error('Error loading recipe:', error);
+          document.getElementById('recipeContainer').innerHTML = `
+            <div style="text-align: center; padding: 5rem 2rem;">
+              <h2 style="color: #e74c3c;">Failed to load recipe</h2>
+              <p style="color: #64748b; margin: 1rem 0;">${error.message}</p>
+              <a href="recipes.html" class="btn">Browse All Recipes</a>
+            </div>
+          `;
+        }
+      }
+
+      // Load recipe on page load
+      document.addEventListener('DOMContentLoaded', loadRecipe);
+    </script>
+  </body>
+</html>

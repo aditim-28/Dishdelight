@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DishDelight - Discover Your Next Favorite Recipe</title>
+    <link rel="stylesheet" href="./css/normalize.css" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/dishdelight-pro.css" />
+    <style>
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.85)),
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920') center/cover;
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255,255,255,0.95);
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.2s ease;
+        }
+
+        .hero-btn-primary {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .hero-btn-primary:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .hero-btn-secondary {
+            background: white;
+            color: #2c3e50;
+        }
+
+        .hero-btn-secondary:hover {
+            background: #f8fafc;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 2rem;
+            background: #f8fafc;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: #fff5f5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Enhanced Footer Styles */
+        .page-footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #e0e0e0;
+            margin-top: 4rem;
+            border-top: 3px solid #e00;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .footer-section {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .footer-logo-section {
+            padding-right: 1rem;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #ff6b6b;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-tagline {
+            font-size: 0.9rem;
+            color: #ff8787;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-description {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #b0b0b0;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(238, 0, 0, 0.15);
+            border: 2px solid #e00;
+            border-radius: 50%;
+            color: #ff6b6b;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: #e00;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-section h3 {
+            font-size: 1.1rem;
+            color: #ff6b6b;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: #ff6b6b;
+            padding-left: 5px;
+        }
+
+        .footer-contact {
+            font-size: 0.85rem;
+            line-height: 1.8;
+        }
+
+        .footer-contact p {
+            margin-bottom: 1.2rem;
+            color: #b0b0b0;
+        }
+
+        .footer-contact strong {
+            color: #ff6b6b;
+        }
+
+        .footer-bottom {
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 107, 107, 0.2);
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-legal {
+            font-size: 0.85rem;
+            color: #808080;
+        }
+
+        .footer-logo-text {
+            color: #ff6b6b;
+            font-weight: 700;
+        }
+
+        .footer-policies {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+        }
+
+        .footer-policies a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-policies a:hover {
+            color: #ff6b6b;
+        }
+
+        .footer-policies span {
+            color: #555;
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-policies {
+                justify-content: center;
+            }
+
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-center">
+            <div class="nav-header">
+                <a href="index.html" class="nav-logo">
+                    <h2>DishDelight</h2>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="recipes.html" class="nav-link">Recipes</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <div class="nav-link contact-link" id="authNav">
+                    <a href="login.html" class="btn">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content" id="heroContent">
+            <h1 id="heroTitle">Discover Delicious Recipes</h1>
+            <p id="heroText">Explore thousands of recipes from around the world. Save your favorites, track your cooking history, and find your next culinary adventure.</p>
+            <div class="hero-buttons" id="heroButtons">
+                <a href="recipes.html" class="hero-btn hero-btn-primary">Explore Recipes</a>
+                <a href="register.html" class="hero-btn hero-btn-secondary">Sign Up Free</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-container">
+            <div class="section-header">
+                <h2>Why Choose DishDelight?</h2>
+                <p>Everything you need to discover, organize, and cook amazing meals</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Global Cuisine</h3>
+                    <p>Explore authentic recipes from Italian, Mexican, Thai, Indian, Japanese, Korean, French, Mediterranean, and American cuisines.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>Quick & Easy</h3>
+                    <p>Filter recipes by cooking time, difficulty level, and dietary preferences to find exactly what you need.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">❤️</div>
+                    <h3>Save Favorites</h3>
+                    <p>Create your personal recipe collection by saving dishes you love. Access them anytime from your profile.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📖</div>
+                    <h3>Track History</h3>
+                    <p>Keep track of recipes you've viewed and cooked. Rediscover your recent culinary adventures.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🥗</div>
+                    <h3>Dietary Options</h3>
+                    <p>Find vegetarian, vegan, and gluten-free recipes. Filter by your dietary preferences and restrictions.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Always Free</h3>
+                    <p>Access all recipes, save favorites, and use all features completely free. No premium subscriptions required.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="ctaSection">
+        <h2>Start Cooking Today</h2>
+        <p>Join DishDelight and discover your next favorite recipe. It's free and takes less than a minute.</p>
+        <a href="register.html" class="hero-btn hero-btn-secondary">Create Free Account</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        <div class="footer-wrapper">
+            <div class="footer-left">
+                <p>&copy; <span id="date"></span> DishDelight. All rights reserved.</p>
+            </div>
+            <div class="footer-center">
+                <span>📧 support@dishdelight.com</span>
+            </div>
+            <div class="footer-right">
+                <a href="#">Privacy</a>
+                <span>•</span>
+                <a href="#">Terms</a>
+                <span>•</span>
+                <a href="about.html">About</a>
+                <span>•</span>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/dishdelight.js?v=20251228c"></script>
+    <script>
+        // Update homepage for logged-in users
+        const user = JSON.parse(localStorage.getItem('user'));
+        
+        if (user) {
+            // Update hero section
+            const heroTitle = document.getElementById('heroTitle');
+            const heroText = document.getElementById('heroText');
+            const heroButtons = document.getElementById('heroButtons');
+            
+            heroTitle.textContent = `Welcome back, ${user.name}!`;
+            heroText.textContent = 'Continue your culinary journey. Browse new recipes, check your saved favorites, or explore different cuisines.';
+            heroButtons.innerHTML = `
+                <a href="recipes.html" class="hero-btn hero-btn-primary">Browse Recipes</a>
+                <a href="profile.html" class="hero-btn hero-btn-secondary">My Profile</a>
+            `;
+            
+            // Hide CTA section
+            const ctaSection = document.getElementById('ctaSection');
+            if (ctaSection) {
+                ctaSection.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
